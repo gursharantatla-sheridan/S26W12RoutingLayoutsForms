@@ -1,0 +1,28 @@
+﻿@page "/htmlform"
+@rendermode InteractiveServer
+
+<h3>Html Form Example</h3>
+
+Name: <input type="text" @bind="name" /><br /><br />
+
+Price: <input type="number" @bind="price" /><br /><br />
+
+<button @onclick="Save">Save</button><br /><br />
+
+<p>Name = @submittedName</p>
+<p>Price = @submittedPrice</p>
+
+
+@code {
+    string name = "";
+    double price = 0;
+
+    string submittedName = "";
+    double submittedPrice = 0;
+
+    private void Save()
+    {
+        submittedName = name;
+        submittedPrice = price;
+    }
+}
